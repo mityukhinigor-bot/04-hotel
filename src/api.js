@@ -1,6 +1,13 @@
 export let mode
-let base, key
+let base, key, browserRequest
+export const isPages = import.meta.env.MODE === "pages"
 export async function connect() {
+  if (isPages) {
+    mode = 'demo'
+    key = '04-hotel.current'
+    browserRequest = (await import('./pages-api.js')).browserRequest
+    return
+  }
   const response = await fetch('/api/mode', {cache:'no-store',signal:AbortSignal.timeout(6000)})
   mode = (await response.json()).data
   if (!['demo','school'].includes(mode)) throw new Error('Режим API не определён')
@@ -19,6 +26,17 @@ export function clearSession() {
 }
 
 export async function request(path, method = 'GET', body, token) {
+  if (browserRequest) {
+    try {
+      return await browserRequest(path, method, body, token)
+    } catch (error) {
+      if (error.code === 401 && token) {
+        clearSession()
+        location.replace('login.html')
+      }
+      throw error
+    }
+  }
   const headers = { Accept: 'application/json' }
   if (token) headers.Authorization = 'Bearer ' + token
   if (body && !(body instanceof FormData)) {

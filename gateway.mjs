@@ -49,7 +49,7 @@ export async function middleware(req,res,next){
       if(photo && ['image/jpeg','image/png','image/webp'].includes(photo.type))
         body.photo='data:'+photo.type+';base64,'+Buffer.from(await photo.arrayBuffer()).toString('base64')
     }else if(bytes.length) body=JSON.parse(bytes.toString())
-    respond(demo(req.method,path,body,headers.Authorization?.slice(7)))
+    respond(await demo(req.method,path,body,headers.Authorization?.slice(7)))
   }catch(e){
     res.statusCode=Number.isInteger(e.code)&&e.code>=400&&e.code<600?e.code:502
     res.end(JSON.stringify({error:{code:res.statusCode,message:res.statusCode===502?

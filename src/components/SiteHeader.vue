@@ -1,9 +1,9 @@
 <script>
-import { mode, request } from '../api.js'
+import { mode, request, isPages } from '../api.js'
 import { clearSession, getCurrentManager, goTo, pageUrl } from '../hotel.js';
 
 export default {
-    data: () => ({ mode, manager: getCurrentManager(), code: '' }),
+    data: () => ({ mode, isPages, manager: getCurrentManager(), code: '' }),
     methods: {
         search() {
             if (!this.code) {
@@ -47,6 +47,9 @@ export default {
                     <button class="btn btn-outline-light" type="submit">Найти</button>
                 </div>
             </form>
+        </div>
+        <div v-if="isPages" class="text-center small bg-light text-dark p-1">
+            Учебная версия. Используйте вымышленные данные. Изменения хранятся только в этой вкладке.
         </div>
     </header>
 </template>
