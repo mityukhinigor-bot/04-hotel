@@ -1,0 +1,7 @@
+node_modules/
+dist/
+practice-data.json
+practice-data.tmp
+.env
+.env.*
+*.log
